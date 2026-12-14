@@ -12,14 +12,14 @@
 .post-wrap{max-width:760px;margin:0 auto;padding:120px 32px 140px}
 .post-tag{display:inline-block;font-family:'Space Mono',monospace;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:20px}
 .post-title{font-family:'Playfair Display',serif;font-size:clamp(30px,5vw,48px);font-weight:600;line-height:1.1;margin-bottom:14px}
-.post-date{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.4;margin-bottom:40px}
+.post-date{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:40px}
 .post-body{font-family:'Space Mono',monospace;font-size:15px;line-height:1.85;opacity:.92}
 .post-body p{margin-bottom:1.3em}
 .post-body h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;margin:1.6em 0 .6em}
 .chart-fig{margin:8px 0 34px}.chart-fig figcaption{text-align:center;font-size:12px;margin-top:10px;opacity:.85}
 .mcic-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 30px}
 .pair-card{background:var(--white);color:var(--ink-1);border-radius:3px;padding:20px 22px;box-shadow:0 8px 22px rgba(0,0,0,.35);font-size:13.5px;line-height:1.7}
-.pair-card h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;margin-bottom:8px;color:var(--ink-1)}
+.pair-card h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;margin:0 0 8px;color:var(--ink-1)}
 .pair-card p{margin:0}.pair-mc{border-top:6px solid var(--amber)}.pair-ic{border-top:6px solid var(--violet)}
 @media(max-width:700px){.mcic-pair{grid-template-columns:1fr}}
 .tbl-wrap{overflow-x:auto;margin:6px 0 26px}
@@ -29,7 +29,7 @@
 .post-table td:first-child{font-weight:700;width:38%;border-left:6px solid var(--amber)}
 .post-table tr:nth-child(even) td:first-child{border-left-color:var(--violet)}
 .next-box{border:2px dashed rgba(255,255,255,.5);padding:16px 20px;border-radius:4px;font-size:13.5px;line-height:1.7;margin-bottom:26px}
-.post-back{display:inline-block;margin-top:56px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--white);opacity:.5;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.post-back{display:inline-block;margin-top:56px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--white);opacity:.8;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
 .post-back:hover{opacity:1}
 </style>
 </head>
@@ -58,7 +58,7 @@ if(post){
     <p class="post-date">${new Date(post.date+'T00:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</p>
     <div class="post-body">
       ${(post.body || post.excerpt).split('\n\n').map(t => (t.trim() === '[[widget]]' ? '<div id="mcicMount" class="mcic-embed"></div>' : /^<(h2|figure|div)/.test(t.trim()) ? t.trim() : `<p>${t.trim()}</p>`)).join('')}
-      ${post.body ? '' : '<p style="margin-top:20px;opacity:.5">— full essay not written yet, this is the excerpt placeholder —</p>'}
+      ${post.body ? '' : '<p style="margin-top:20px;opacity:.75">— full essay not written yet, this is the excerpt placeholder —</p>'}
     </div>
     <a class="post-back" href="index.html">← Back to the archive</a>
   `;
@@ -70,7 +70,7 @@ if(post){
     })), Promise.resolve()).then(() => { if(location.hash === '#balance') document.getElementById('balance').scrollIntoView(); });
   }
 } else {
-  wrap.innerHTML = `<p style="font-family:'Space Mono',monospace;opacity:.5">Post not found. <a class="post-back" href="index.html">← Back to the archive</a></p>`;
+  wrap.innerHTML = `<p style="font-family:'Space Mono',monospace;opacity:.75">Post not found. <a class="post-back" href="index.html">← Back to the archive</a></p>`;
 }
 </script>
 </body>

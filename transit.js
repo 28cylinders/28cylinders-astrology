@@ -120,6 +120,7 @@ function renderToday(h){
   const m = MOON_TODAY[moon], cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const sw = ASTRO_COLORS.swatch(ASTRO_COLORS.SIGN_COLORS[moon]);
   el.style.setProperty('--c', sw.hex);
+  el.style.setProperty('--ct', ASTRO_COLORS.contrastRatio(sw.hex, '#000000') >= 4.5 ? sw.hex : '#ffffff'); // text accent must pass AA on black
   const retro = h.CelestialBodies.mercury.isRetrograde
     ? '<p class="today-retro"><span aria-hidden="true">℞</span> Mercury is retrograde: re-read before you send, and back things up.</p>' : '';
   el.innerHTML = `

@@ -42,6 +42,18 @@ document.getElementById('site-footer').innerHTML = `
   </footer>
 `;
 
+// accessibility: a skip link, and one <main> landmark around everything between nav and footer
+(function(){
+  const skip = document.createElement('a'); skip.className = 'skip-link'; skip.href = '#main'; skip.textContent = 'Skip to content';
+  document.body.insertBefore(skip, document.body.firstChild);
+  const host = document.getElementById('site-nav'), foot = document.getElementById('site-footer');
+  if(!host || !foot || document.querySelector('main')) return;
+  const main = document.createElement('main'); main.id = 'main'; main.tabIndex = -1;
+  let n = host.nextSibling; const move = [];
+  while(n && n !== foot){ move.push(n); n = n.nextSibling; }
+  host.after(main); move.forEach(x => main.appendChild(x));
+})();
+
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => nav.classList.toggle('solid', window.scrollY > 10), { passive: true });
 

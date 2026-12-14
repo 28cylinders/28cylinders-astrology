@@ -52,6 +52,7 @@ const highlightGrid = document.getElementById('highlightGrid');
 const placementsList = document.getElementById('placementsList');
 const housesList = document.getElementById('housesList');
 const housesLabel = document.getElementById('housesLabel');
+const profectionCard = document.getElementById('profectionCard');
 const restoreBanner = document.getElementById('restoreBanner');
 const clearSavedChartBtn = document.getElementById('clearSavedChart');
 
@@ -196,6 +197,7 @@ function calculateAndRender({ dateValue, timeKnown, timeValue, place, scrollTo =
   const horoscope = new Horoscope({ origin, houseSystem: 'whole-sign', zodiac: 'tropical' });
 
   renderResults({ origin, horoscope, timeKnown, scrollTo });
+  renderProfection({ dateValue, horoscope, timeKnown });
 }
 
 // ── FORM SUBMIT ──
@@ -358,6 +360,62 @@ function renderResults({ origin, horoscope, timeKnown, scrollTo = true }){
   // best-effort — the chart is already fully computed and rendered above this
   // point, so a scrolling quirk in some environment should never block that
   if(scrollTo){ try { results.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e){} }
+  observeReveals();
+}
+
+// ── PROFECTION YEAR ──
+// Which house the year has "moved" to, counted from age (see profections.js).
+// Sign and lord of the year need the Rising sign, so they only show with a known time.
+function renderProfection({ dateValue, horoscope, timeKnown }){
+  const P = ASTRO_PROFECTIONS;
+  const risingKey = timeKnown && horoscope.Ascendant ? horoscope.Ascendant.Sign.key : null;
+  const r = P.computeProfection(dateValue, risingKey);
+  if(!r){ profectionCard.innerHTML = ''; return; }
+  const yr = P.PROFECTION_YEARS[r.house];
+  const sw = getSwatch(ASTRO_COLORS.HOUSE_COLOR_KEYS[r.house - 1]);
+
+  let chips = '', lordHtml = '';
+  if(r.sign){
+    const ssw = getSwatch(ASTRO_COLORS.SIGN_COLORS[r.sign]);
+    const lordBody = horoscope.CelestialBodies[r.lord];
+    const lordInfo = P.LORD_INFO[r.lord];
+    chips = `<div class="prof-chips">
+      <span class="prof-chip"><span class="g" style="background:${ssw.cssVar};color:${ssw.text}">${P.SIGN_GLYPHS[r.sign]}</span>${P.SIGN_LABELS[r.sign]} year</span>
+      <span class="prof-chip">${badge(r.lord, 'small')}Lord: ${lordInfo.name}</span>
+    </div>`;
+    const where = lordBody ? ` In your chart, ${lordInfo.name} sits in ${lordBody.Sign.label} in your ${P.ORDINALS[lordBody.House.id]} house, so that house's themes (${ASTRO_CONTENT.HOUSE_INFO[lordBody.House.id].represents.toLowerCase()}) color this year too.` : '';
+    lordHtml = `<p class="prof-lord"><strong>Lord of the year: ${lordInfo.name}.</strong> ${lordInfo.line}${where}${yr.lordNote ? ' ' + yr.lordNote : ''} Watch what ${lordInfo.name} is doing in the sky this year: those transits hit harder for you.</p>`;
+  }
+
+  const cycle = Array.from({ length: 12 }, (_, i) => {
+    const h = i + 1;
+    const cls = h < r.house ? 'done' : h === r.house ? 'now' : '';
+    return `<span class="${cls}" title="${P.ORDINALS[h]} house year">${h}</span>`;
+  }).join('');
+
+  profectionCard.innerHTML = `
+    <div class="prof-card reveal" style="--prof-c:${sw.cssVar};--prof-t:${sw.text}">
+      <div class="prof-top">
+        <div>
+          <div class="prof-kicker">Age ${r.age} · Annual profection</div>
+          <div class="prof-house">${P.ORDINALS[r.house]} house year</div>
+          <div class="prof-title">${yr.title}</div>
+          <div class="prof-dates">${P.fmtDate(r.start)} to ${P.fmtDate(r.end)}</div>
+        </div>
+        ${chips}
+      </div>
+      <div class="prof-cycle" aria-hidden="true">${cycle}</div>
+      <div class="prof-cycle-cap">Your 12-year cycle · next birthday: ${P.ORDINALS[r.nextHouse]} house year</div>
+      <div class="prof-body">
+        <p>${yr.short} <strong>Themes:</strong> ${yr.themes}</p>
+        ${lordHtml}
+      </div>
+      <a class="prof-more" href="profection-years.html#year-${r.house}">Learn more about your ${P.ORDINALS[r.house]} house year <span aria-hidden="true">→</span></a>
+      ${r.sign ? '' : '<p class="prof-note">Add your exact birth time to see your year\'s sign and its lord, the planet running your year.</p>'}
+    </div>`;
+
+  // lets the article highlight this visitor's year (this browser only)
+  try { localStorage.setItem('astro-profection', JSON.stringify({ house: r.house, age: r.age, sign: r.sign, lord: r.lord })); } catch(e){}
   observeReveals();
 }
 

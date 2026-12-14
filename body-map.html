@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .bodymap-intro{max-width:680px;margin:0 auto;padding:130px 32px 30px;text-align:center}
-.bodymap-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.5;margin-bottom:16px}
+.bodymap-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:16px}
 .bodymap-title{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.05;margin-bottom:18px}
 .bodymap-title em{font-style:italic;font-weight:400}
 .bodymap-sub{font-family:'Space Mono',monospace;font-size:14px;line-height:1.75;opacity:.85;max-width:520px;margin:0 auto}
@@ -21,13 +21,14 @@
 .bodymap-figure-sticky{position:sticky;top:90px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 0}
 #bodySvg{width:100%;max-width:230px;height:auto;max-height:78vh}
 #bodySvg .zone{transition:fill .35s ease,filter .2s;cursor:pointer}
-#bodySvg .zone:hover{filter:brightness(1.6)}
+#bodySvg .zone{stroke:#000;stroke-width:2;stroke-dasharray:2 4;stroke-linecap:round}
+#bodySvg .zone:hover{filter:brightness(.9)}
 #bodySvg .zone:focus-visible{outline:2px solid #fff;outline-offset:1px}
-.bodymap-figure-caption{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.4;text-align:center}
+.bodymap-figure-caption{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;text-align:center}
 
 .bodymap-steps{display:flex;flex-direction:column}
 .bodymap-step{min-height:66vh;display:flex;align-items:center}
-.bodymap-step-inner{opacity:.3;transition:opacity .3s ease;padding:20px 0}
+.bodymap-step-inner{opacity:.6;transition:opacity .3s ease;padding:20px 0}
 .bodymap-step.active .bodymap-step-inner{opacity:1}
 .bodymap-step-label{display:flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:12px}
 .bodymap-step-part{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,38px);font-weight:600;margin-bottom:14px;color:var(--white)}
@@ -35,6 +36,19 @@
 .bodymap-step-connect b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
 .bodymap-step-themes{font-family:'Space Mono',monospace;font-size:14px;line-height:1.75;opacity:.85;max-width:420px}
 
+
+
+.why-wrap{max-width:900px;margin:0 auto;padding:30px 32px 90px;text-align:center}
+.why-title{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(28px,4vw,40px);margin-bottom:26px}
+.why-title em{font-style:italic;font-weight:400}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left;margin-bottom:34px}
+.why-card{background:var(--white);color:var(--ink-1);border-radius:3px;padding:20px 22px;border-top:8px solid var(--c);box-shadow:0 10px 26px rgba(0,0,0,.4);font-family:'Space Mono',monospace;font-size:13px;line-height:1.65}
+.why-card b{display:block;font-family:'Playfair Display',serif;font-size:19px;font-weight:600;margin-bottom:8px;line-height:1.2}
+.why-card p{margin:0}
+.why-cta{display:inline-block;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--white);color:#111;padding:16px 30px;border-radius:999px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .2s}
+.why-cta:hover{transform:translateY(-4px) rotate(-1.5deg) scale(1.04);background:#FDE047}
+.why-note{font-family:'Space Mono',monospace;font-size:11.5px;opacity:.8;margin-top:14px}
+@media(max-width:800px){.why-grid{grid-template-columns:1fr}}
 @media(max-width:800px){
   .bodymap-scroller{grid-template-columns:1fr;padding-top:0}
   .bodymap-figure-sticky{top:70px}
@@ -65,8 +79,8 @@
           <path id="bodyFill" d="M100 52 L92 52 L91 68 C78 71 60 73 53 83 C47 93 45 122 42 150 C40 176 37 200 35 224 C34 236 38 245 43 241 C47 233 49 214 53 196 C56 178 59 156 62 134 C64 152 72 168 77 182 C72 198 65 212 66 232 C67 262 72 300 76 322 C80 345 80 370 80 396 C76 404 70 414 72 422 L92 422 C93 414 91 404 90 396 C91 370 92 345 94 322 C97 300 99 268 100 238 Z"/>
           <path id="bodyLine" d="M92 52 L91 68 C78 71 60 73 53 83 C47 93 45 122 42 150 C40 176 37 200 35 224 C34 236 38 245 43 241 C47 233 49 214 53 196 C56 178 59 156 62 134 C64 152 72 168 77 182 C72 198 65 212 66 232 C67 262 72 300 76 322 C80 345 80 370 80 396 C76 404 70 414 72 422 L92 422 C93 414 91 404 90 396 C91 370 92 345 94 322 C97 300 99 268 100 238"/>
         </defs>
-        <use href="#bodyFill" fill="#1c1c1c"/>
-        <use href="#bodyFill" fill="#1c1c1c" transform="translate(200 0) scale(-1 1)"/>
+        <use href="#bodyFill" fill="#fff"/>
+        <use href="#bodyFill" fill="#fff" transform="translate(200 0) scale(-1 1)"/>
         <g stroke="none">
           <!-- head — Mars -->
           <ellipse class="zone" data-planet="mars" cx="100" cy="32" rx="17" ry="22"/>
@@ -98,7 +112,7 @@
           <path class="zone" data-planet="neptune" transform="translate(200 0) scale(-1 1)" d="M80 400 C76 406 70 414 72 422 L92 422 C93 414 91 406 90 400Z"/>
         </g>
         <!-- outline on top: thin croquis-style line -->
-        <g stroke="rgba(255,255,255,.6)" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+        <g stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
           <ellipse cx="100" cy="32" rx="17" ry="22"/>
           <use href="#bodyLine"/>
           <use href="#bodyLine" transform="translate(200 0) scale(-1 1)"/>
@@ -107,6 +121,17 @@
     </div>
   </div>
   <div class="bodymap-steps" id="bodymapSteps"></div>
+</section>
+
+<section class="why-wrap" aria-label="Why this matters">
+  <h2 class="why-title">Why this <em>matters</em></h2>
+  <div class="why-grid">
+    <div class="why-card" style="--c:#FDE047"><b>A language for what you feel</b><p>We already talk about the body this way: a gut feeling, a lump in your throat, the weight on your shoulders. This map gives that language a planet and a theme.</p></div>
+    <div class="why-card" style="--c:#7DD3FC"><b>An old idea, used as a lens</b><p>Medical astrology is one of astrology's oldest branches, and doctors once consulted charts. Here it is a tool for self-awareness, never a diagnosis.</p></div>
+    <div class="why-card" style="--c:#F43F5E"><b>Something you can practice</b><p>Notice where stress lands in your body, find its planet, read its theme, and try its practice. That is the whole method.</p></div>
+  </div>
+  <a class="why-cta" href="body-check-in.html">Try the Body Check-In <span aria-hidden="true">→</span></a>
+  <p class="why-note">Reflection only, not medical advice.</p>
 </section>
 
 <div id="site-footer"></div>

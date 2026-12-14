@@ -76,12 +76,14 @@ function buildChartWheel(horoscope, timeKnown){
   const wedges = ZODIAC_ORDER.map((sign, i) => {
     const start = wheelAngle(i * 30), end = wheelAngle(i * 30 + 30);
     const isFifth = sign === fifthHouseSign;
-    const fill = isFifth ? tint(getSwatch('lime').hex, 0.5) : (i % 2 === 0 ? 'rgba(255,255,255,.05)' : 'rgba(255,255,255,.02)');
+    // every sign wears its own site-wide color; the 5th house gets a thick white edge
+    const ssw = getSwatch(ASTRO_COLORS.SIGN_COLORS[sign]);
+    const fill = ssw.hex;
     const labelAngle = wheelAngle(i * 30 + 15);
     const lp = wheelPoint(cx, cy, labelR, labelAngle);
     return `
-      <path d="${wedgePath(cx, cy, rInner, rOuter, start, end)}" fill="${fill}" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
-      <text x="${lp.x.toFixed(2)}" y="${lp.y.toFixed(2)}" class="wheel-sign-label" text-anchor="middle" dominant-baseline="middle">${ZODIAC_SYMBOLS[sign]}</text>
+      <path d="${wedgePath(cx, cy, rInner, rOuter, start, end)}" fill="${fill}" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="${lp.x.toFixed(2)}" y="${lp.y.toFixed(2)}" class="wheel-sign-label" text-anchor="middle" dominant-baseline="middle" fill="${ssw.text}">${ZODIAC_SYMBOLS[sign]}</text>
     `;
   }).join('');
 
@@ -108,11 +110,15 @@ function buildChartWheel(horoscope, timeKnown){
     const badgePos = wheelPoint(cx, cy, badgeR, angle);
     const sw = getSwatch(ASTRO_COLORS.PLANET_COLORS[key]);
     return `
-      <line x1="${ringEdge.x.toFixed(2)}" y1="${ringEdge.y.toFixed(2)}" x2="${badgePos.x.toFixed(2)}" y2="${badgePos.y.toFixed(2)}" stroke="${sw.cssVar}" stroke-width="1" opacity=".55"/>
-      <circle cx="${badgePos.x.toFixed(2)}" cy="${badgePos.y.toFixed(2)}" r="13" fill="${sw.cssVar}"/>
+      <line x1="${ringEdge.x.toFixed(2)}" y1="${ringEdge.y.toFixed(2)}" x2="${badgePos.x.toFixed(2)}" y2="${badgePos.y.toFixed(2)}" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="${badgePos.x.toFixed(2)}" cy="${badgePos.y.toFixed(2)}" r="14" fill="${sw.cssVar}" stroke="#fff" stroke-width="2.5"/>
       <text x="${badgePos.x.toFixed(2)}" y="${badgePos.y.toFixed(2)}" class="wheel-planet-glyph" text-anchor="middle" dominant-baseline="central" fill="${sw.text}">${GLYPHS[key]}</text>
     `;
   }).join('');
+
+  // drawn on top of the ring so its white edge isn't covered by the neighbors
+  const fifthIdx = fifthHouseSign ? ZODIAC_ORDER.indexOf(fifthHouseSign) : -1;
+  const fifthOutline = fifthIdx < 0 ? '' : `<path d="${wedgePath(cx, cy, rInner, rOuter + 8, wheelAngle(fifthIdx * 30), wheelAngle(fifthIdx * 30 + 30))}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`;
 
   const legendHtml = timeKnown && fifthHouseSign
     ? `<p class="wheel-caption">The highlighted wedge is your 5th house, in ${signLabel(fifthHouseSign)}. The rest of the ring is just the zodiac, for orientation.</p>`
@@ -122,8 +128,9 @@ function buildChartWheel(horoscope, timeKnown){
     <div class="wheel-figure">
       <svg viewBox="0 0 340 340" class="wheel-svg" role="img" aria-label="A simplified circular chart showing the signs of your Sun, Mercury, Venus, Jupiter, and Uranus">
         ${wedges}
-        <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
-        <circle cx="${cx}" cy="${cy}" r="${rInner}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+        ${fifthOutline}
+        <circle cx="${cx}" cy="${cy}" r="${rInner - 1}" fill="#000" stroke="#fff" stroke-width="2.5"/>
+        ${timeKnown && fifthHouseSign ? `<text x="${cx}" y="${cy - 6}" text-anchor="middle" class="wheel-center">5TH HOUSE</text><text x="${cx}" y="${cy + 14}" text-anchor="middle" class="wheel-center">${signLabel(fifthHouseSign).toUpperCase()}</text>` : ''}
         ${badges}
       </svg>
       ${legendHtml}

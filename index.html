@@ -14,8 +14,8 @@
 /* the mission statement as its own real section — not a caption tucked
    under the hero, a full-weight moment with room to breathe, echoing
    the same serif+italic language as the "28 Orbits" wordmark. */
-.mission{max-width:760px;margin:0 auto;padding:90px 32px;text-align:center;border-top:1px solid rgba(255,255,255,.1)}
-.mission-eyebrow{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.5;margin-bottom:24px}
+.mission{max-width:760px;margin:0 auto;padding:90px 32px;text-align:center}
+.mission-eyebrow{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.75;margin-bottom:24px}
 .mission-text{font-family:'Playfair Display',serif;font-size:clamp(22px,3.2vw,34px);font-weight:500;line-height:1.5;color:var(--white)}
 .mission-text em{font-style:italic;font-weight:400}
 .transit-section{max-width:1100px;margin:0 auto;padding:56px 32px 8px}
@@ -26,22 +26,21 @@
 .transit-title{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(28px,4vw,40px);line-height:1;color:var(--white);margin-bottom:16px}
 .transit-title em{font-style:italic;font-weight:400}
 .transit-sub{font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.7;opacity:.88;margin-bottom:20px;max-width:480px;margin-left:auto;margin-right:auto}
-.today-card{max-width:680px;margin:44px auto 0;padding:36px 8px 0;text-align:center;border-top:1px solid rgba(255,255,255,.15)}
+.today-card{max-width:680px;margin:44px auto 0;padding:36px 8px 0;text-align:center}
 .today-card[hidden]{display:none}
-.today-eyebrow{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c,#fff);margin-bottom:16px}
+.today-eyebrow{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ct,#fff);margin-bottom:16px}
 .today-summary{font-family:'Playfair Display',serif;font-size:clamp(20px,2.8vw,27px);font-weight:500;line-height:1.5;color:var(--white);margin-bottom:30px}
 .today-summary strong{font-weight:500;font-style:italic;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--c,#fff) 55%,transparent) 62%)}
-.today-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:30px;text-align:left}
+.today-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:30px;text-align:left}
 .today-do,.today-dont{display:flex;gap:14px;align-items:flex-start;padding:4px 26px;font-family:'Space Mono',monospace;font-size:13.5px;line-height:1.65;color:var(--white)}
-.today-do{border-right:1px solid rgba(255,255,255,.18)}
 .today-do p,.today-dont p{margin:0}
 .today-icon{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#111}
 .today-do .today-icon{background:#5EEAD4}.today-dont .today-icon{background:#FF6B6B}
 .today-tag{display:block;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:3px}
 .today-retro{display:inline-block;font-family:'Space Mono',monospace;font-size:12px;margin:0 0 26px;padding:8px 16px;border:1.5px dashed rgba(255,255,255,.55);border-radius:999px;color:var(--white)}
 .today-mantra{margin:0;font-family:'Short Stack',cursive;font-size:clamp(24px,3.4vw,32px);line-height:1.35;color:var(--white)}
-.today-mantra span{display:block;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--c,#fff);margin-bottom:8px}
-@media(max-width:600px){.today-cols{grid-template-columns:1fr;gap:18px}.today-do{border-right:0;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:18px}.today-do,.today-dont{padding:4px 6px}}
+.today-mantra span{display:block;font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ct,#fff);margin-bottom:8px}
+@media(max-width:600px){.today-cols{grid-template-columns:1fr;gap:18px}.today-do{padding-bottom:6px}.today-do,.today-dont{padding:4px 6px}}
 .archive-head{text-align:center;max-width:620px;margin:0 auto;padding:70px 32px 0}
 .transit-rising-row{margin-top:20px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .btn-transit-rising{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
@@ -57,7 +56,7 @@
    .mission above, so it reads as an intentional beat, not a blank
    hole. See the hasPublished check near the bottom of this file. */
 .archive-pending{max-width:600px;margin:0 auto;padding:70px 32px 110px;text-align:center}
-.archive-pending-eyebrow{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.5;margin-bottom:18px}
+.archive-pending-eyebrow{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.75;margin-bottom:18px}
 .archive-pending-text{font-family:'Playfair Display',serif;font-size:clamp(19px,2.6vw,26px);font-weight:500;line-height:1.55;color:var(--white);opacity:.9}
 .archive-pending-text em{font-style:italic;font-weight:400}
 
@@ -74,14 +73,14 @@
 <div id="site-nav"></div>
 <script src="chrome.js" defer></script>
 
-<!-- HERO / COLLAGE (placeholder scraps — swap for real photographed ephemera) -->
+<!-- HERO / COLLAGE -->
 <section class="hero" aria-label="Intro">
   <!-- scattered placeholder elements, positioned loosely like a real desk/corkboard -->
   <img class="scrap-photo" data-react src="images/polaroid-1.jpg" alt="" loading="eager" style="width:130px;top:14%;left:18%;transform:rotate(-8deg)">
-  <div class="scrap" data-react style="width:100px;height:130px;top:46%;left:12%;transform:rotate(6deg)">[tarot card]</div>
-  <img class="scrap-photo" data-react src="images/ticket-scrap.png" alt="" loading="eager" style="width:92px;top:18%;right:10%;transform:rotate(9deg)">
-  <img class="scrap-photo" data-react src="images/wheel-scrap.png" alt="" loading="eager" style="width:165px;bottom:8%;right:13%;transform:rotate(8deg)">
-  <img class="scrap-photo" data-react src="images/balloon-scrap.png" alt="" loading="eager" style="width:110px;bottom:5%;left:4%;transform:rotate(-9deg)">
+  <svg class="scrap-photo" data-react viewBox="0 0 100 160" aria-hidden="true" style="width:104px;top:46%;left:12%;transform:rotate(6deg)"><rect x="2" y="2" width="96" height="156" rx="8" fill="#fff" stroke="#111" stroke-width="3"/><rect x="9" y="9" width="82" height="142" rx="4" fill="#1D4ED8" stroke="#111" stroke-width="2.5"/><text x="50" y="26" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="10" fill="#fff" letter-spacing="1">XVII</text><path d="M50 40C53 64 62 73 86 76C62 79 53 88 50 112C47 88 38 79 14 76C38 73 47 64 50 40Z" fill="#FDE047" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 42C25 48 26 49 32 50C26 51 25 52 24 58C23 52 22 51 16 50C22 49 23 48 24 42Z" fill="#fff"/><path d="M78 96C79 101 80 102 85 103C80 104 79 105 78 110C77 105 76 104 71 103C76 102 77 101 78 96Z" fill="#fff"/><circle cx="28" cy="104" r="3" fill="#F43F5E"/><circle cx="74" cy="48" r="2.5" fill="#5EEAD4"/><rect x="18" y="126" width="64" height="16" rx="8" fill="#fff" stroke="#111" stroke-width="2"/><text x="50" y="137.5" text-anchor="middle" font-family="Space Mono,monospace" font-weight="700" font-size="8.5" fill="#111" letter-spacing="1.2">THE STAR</text></svg>
+  <img class="scrap-photo" data-react src="images/ticket-scrap.webp" alt="" loading="eager" style="width:92px;top:18%;right:10%;transform:rotate(9deg)">
+  <img class="scrap-photo" data-react src="images/wheel-scrap.webp" alt="" loading="eager" style="width:165px;bottom:8%;right:13%;transform:rotate(8deg)">
+  <img class="scrap-photo" data-react src="images/balloon-scrap.webp" alt="" loading="eager" style="width:110px;bottom:5%;left:4%;transform:rotate(-9deg)">
   <div class="scrap-label" style="top:10%;left:40%;transform:rotate(-3deg)">est. 2026</div>
 
   <div class="hero-title-wrap">
@@ -123,7 +122,7 @@
     <h2 class="transit-title">Start <em>here.</em></h2>
     <p class="transit-sub">Short, visual, and hands-on. Pick one, play with it, and find out something new about your chart.</p>
   </div>
-  <div class="filters" id="filters" role="tablist" aria-label="Filter by category"></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
   <section class="archive">
     <div class="archive-grid" id="archiveGrid"></div>
     <p class="empty-state" id="emptyState" style="display:none">Nothing here yet in this category — check back soon.</p>
@@ -157,24 +156,65 @@ function formatDate(iso){
 }
 
 // card illustrations — small, bold, drawn in the site's own colors
+// card illustrations: one set, one language. Flat palette fills, 3px black
+// outlines, white as the light color, one brand sparkle per card.
+const SPARK = (x, y, r, c) => `<path transform="translate(${x} ${y}) scale(${r/50})" d="M0-50C3-14 14-3 50 0C14 3 3 14 0 50C-3 14-14 3-50 0C-14-3-3-14 0-50Z" fill="${c}" stroke="#111" stroke-width="${150/r}" stroke-linejoin="round"/>`;
 const THUMBS = {
-  scale: () => `<svg viewBox="0 0 300 170" role="img" aria-label="A tilting balance scale"><g transform="rotate(-8 150 70)"><rect x="40" y="66" width="220" height="8" rx="4" fill="#111"/>
-    <g transform="translate(44 70)"><path d="M0 0L-30 52M0 0L30 52" stroke="#111" stroke-width="2"/><path d="M-36 52H36Q32 76 0 76T-36 52Z" fill="#F43F5E"/><text y="68" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13" fill="#fff">IC</text></g>
-    <g transform="translate(256 70)"><path d="M0 0L-30 52M0 0L30 52" stroke="#111" stroke-width="2"/><path d="M-36 52H36Q32 76 0 76T-36 52Z" fill="#FDE047"/><text y="68" text-anchor="middle" font-family="monospace" font-weight="700" font-size="13" fill="#111">MC</text></g></g>
-    <path d="M150 74L128 160H172Z" fill="#111"/><circle cx="150" cy="70" r="8" fill="#fff" stroke="#111" stroke-width="3"/></svg>`,
-  body: () => `<svg viewBox="40 0 120 215" role="img" aria-label="A body figure with colored zones"><g transform="scale(.5)">
-    <path d="M100 52L92 52 91 68C78 71 60 73 53 83 47 93 45 122 42 150 40 176 37 200 35 224 34 236 38 245 43 241 47 233 49 214 53 196 56 178 59 156 62 134 64 152 72 168 77 182 72 198 65 212 66 232 67 262 72 300 76 322 80 345 80 370 80 396 76 404 70 414 72 422L92 422C93 414 91 404 90 396 91 370 92 345 94 322 97 300 99 268 100 238Z" fill="#111"/>
-    <path d="M100 52L108 52 109 68C122 71 140 73 147 83 153 93 155 122 158 150 160 176 163 200 165 224 166 236 162 245 157 241 153 233 151 214 147 196 144 178 141 156 138 134 136 152 128 168 123 182 128 198 135 212 134 232 133 262 128 300 124 322 120 345 120 370 120 396 124 404 130 414 128 422L108 422C107 414 109 404 110 396 109 370 108 345 106 322 103 300 101 268 100 238Z" fill="#111"/>
-    <ellipse cx="100" cy="32" rx="17" ry="22" fill="#F97316"/><rect x="92" y="54" width="16" height="14" rx="5" fill="#F43F5E"/><rect x="66" y="76" width="68" height="52" rx="16" fill="#FDE047"/><rect x="78" y="130" width="44" height="42" rx="13" fill="#A78BFA"/><rect x="70" y="190" width="60" height="36" rx="14" fill="#5B21B6"/><circle cx="85" cy="326" r="9" fill="#0D9488"/><circle cx="115" cy="326" r="9" fill="#0D9488"/><rect x="80" y="372" width="10" height="26" rx="4" fill="#1D4ED8"/><rect x="110" y="372" width="10" height="26" rx="4" fill="#1D4ED8"/></g></svg>`,
-  laugh: () => `<svg viewBox="0 0 300 170" role="img" aria-label="A comedy score gauge"><path d="M40 150A110 110 0 0 1 260 150" fill="none" stroke="#111" stroke-width="26" stroke-linecap="round"/>
-    <path d="M40 150A110 110 0 0 1 95 55" fill="none" stroke="#0D9488" stroke-width="18" stroke-linecap="round"/><path d="M110 46A110 110 0 0 1 190 46" fill="none" stroke="#F97316" stroke-width="18" stroke-linecap="round"/><path d="M205 55A110 110 0 0 1 260 150" fill="none" stroke="#F43F5E" stroke-width="18" stroke-linecap="round"/>
-    <text x="150" y="140" text-anchor="middle" font-family="'Short Stack',cursive" font-size="44" fill="#111">HA!</text></svg>`,
+  wheel: () => {
+    let s = '';
+    for(let i = 0; i < 12; i++){
+      const a1 = (i * 30 - 90) * Math.PI / 180, a2 = ((i + 1) * 30 - 90) * Math.PI / 180, R = 66, r = 26;
+      const p = (rad, a) => `${(rad * Math.cos(a)).toFixed(1)} ${(rad * Math.sin(a)).toFixed(1)}`;
+      s += `<path d="M${p(R,a1)}A${R} ${R} 0 0 1 ${p(R,a2)}L${p(r,a2)}A${r} ${r} 0 0 0 ${p(r,a1)}Z" fill="${i === 4 ? '#111' : '#fff'}" stroke="#111" stroke-width="3" stroke-linejoin="round"/>`;
+    }
+    return `<svg viewBox="0 0 300 170" role="img" aria-label="A 12-house wheel with this year's house lit up"><g transform="translate(150 85)">
+      <path d="M-82 -26A86 86 0 0 1 -26 -82" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M-30 -90L-24 -82L-34 -77" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      ${s}<circle r="26" fill="#FDE047" stroke="#111" stroke-width="3"/><text y="6" text-anchor="middle" font-family="'Space Mono',monospace" font-weight="700" font-size="15" fill="#111">5</text></g>
+      ${SPARK(236, 120, 13, '#fff')}${SPARK(62, 128, 8, '#fff')}</svg>`;
+  },
+  checkin: () => `<svg viewBox="0 0 300 170" role="img" aria-label="A pulse line running through a glowing circle">
+    <circle cx="150" cy="85" r="70" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round"/>
+    <circle cx="150" cy="85" r="50" fill="#fff" stroke="#111" stroke-width="3"/>
+    <path d="M86 85H122L132 62L146 110L158 70L166 85H214" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="80" cy="44" r="10" fill="#A78BFA" stroke="#111" stroke-width="3"/><circle cx="226" cy="128" r="12" fill="#7DD3FC" stroke="#111" stroke-width="3"/><circle cx="216" cy="38" r="7" fill="#FDE047" stroke="#111" stroke-width="3"/>
+    ${SPARK(84, 128, 11, '#fff')}</svg>`,
+  body: () => {
+    const z = [[150,40,'#F97316'],[150,66,'#F43F5E'],[150,84,'#FDE047'],[150,104,'#A78BFA'],[150,124,'#5B21B6'],[138,150,'#0D9488'],[162,150,'#0D9488']];
+    return `<svg viewBox="0 0 300 170" role="img" aria-label="A figure with colored dots on the body parts each planet rules">
+    <g fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M128 62Q150 54 172 62L180 112Q178 118 172 116L168 92V128L164 166H154L150 134L146 166H136L132 128V92L128 116Q122 118 120 112Z"/>
+      <circle cx="150" cy="38" r="15"/></g>
+    ${z.map(([x,y,c]) => `<circle cx="${x}" cy="${y}" r="6.5" fill="${c}" stroke="#111" stroke-width="2.5"/>`).join('')}
+    <g font-family="'Space Mono',monospace" font-weight="700" font-size="11" fill="#111"><path d="M166 40H204M158 84H204M158 124H204" stroke="#111" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round"/>
+      <text x="210" y="44">♂ head</text><text x="210" y="88">☉ heart</text><text x="210" y="128">♃ hips</text></g>
+    ${SPARK(84, 60, 12, '#fff')}${SPARK(100, 124, 7, '#FDE047')}</svg>`;
+  },
+  laugh: () => {
+    const seg = (a1, a2, c) => { const p = (a, r) => `${(150 + r * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(140 - r * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
+      return `<path d="M${p(a1,104)}A104 104 0 0 0 ${p(a2,104)}L${p(a2,72)}A72 72 0 0 1 ${p(a1,72)}Z" fill="${c}" stroke="#111" stroke-width="3" stroke-linejoin="round"/>`; };
+    return `<svg viewBox="0 0 300 170" role="img" aria-label="A comedy score gauge pointing high">
+    ${seg(0,36,'#F43F5E')}${seg(36,72,'#F97316')}${seg(72,108,'#fff')}${seg(108,144,'#7DD3FC')}${seg(144,180,'#0D9488')}
+    <path d="M150 140L203 86" stroke="#111" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="140" r="12" fill="#111"/>
+    <text x="116" y="128" text-anchor="middle" font-family="'Short Stack',cursive" font-size="22" fill="#111">HA!</text>
+    ${SPARK(248, 40, 13, '#fff')}${SPARK(54, 46, 8, '#fff')}</svg>`;
+  },
+  scale: () => `<svg viewBox="0 0 300 170" role="img" aria-label="A tilting balance scale with IC and MC pans">
+    <path d="M150 62L124 160H176Z" fill="#111" stroke="#111" stroke-width="3" stroke-linejoin="round"/><rect x="110" y="156" width="80" height="8" rx="4" fill="#111"/>
+    <g transform="rotate(-9 150 58)">
+      <rect x="44" y="53" width="212" height="10" rx="5" fill="#fff" stroke="#111" stroke-width="3"/>
+      <g stroke="#111" stroke-width="2.5" fill="none"><path d="M54 58L28 106M54 58L80 106M246 58L220 106M246 58L272 106"/></g>
+      <path d="M20 106H88Q84 132 54 132T20 106Z" fill="#A78BFA" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M212 106H280Q276 132 246 132T212 106Z" fill="#FDE047" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+      <g font-family="'Space Mono',monospace" font-weight="700" font-size="13" fill="#111" text-anchor="middle"><text x="54" y="123">IC</text><text x="246" y="123">MC</text></g>
+    </g>
+    <circle cx="150" cy="58" r="9" fill="#fff" stroke="#111" stroke-width="3"/>
+    ${SPARK(250, 30, 12, '#fff')}</svg>`,
 };
 
 function renderFilters(){
   const cats = ['All', ...new Set(POSTS.map(p => p.category))];
   filtersEl.innerHTML = cats.map(c =>
-    `<button class="filter-pill${c===activeCategory?' active':''}" data-cat="${c}">${c}</button>`
+    `<button class="filter-pill${c===activeCategory?' active':''}" data-cat="${c}" aria-pressed="${c===activeCategory}">${c}</button>`
   ).join('');
   filtersEl.querySelectorAll('.filter-pill').forEach(btn => {
     btn.addEventListener('click', () => {

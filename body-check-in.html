@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Body Check-In: What Is Your Body Telling You? | 28 Orbits</title>
+<meta name="description" content="Check in with your body using astrology: today's body weather, what a physical feeling might echo, and gentle things to try. For reflection, not medical advice.">
+<link rel="canonical" href="https://astrology.28cylinders.com/body-check-in.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Short+Stack&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+[hidden]{display:none!important}
+.bc-wrap{max-width:860px;margin:0 auto;padding:30px 32px 80px}
+.bc-sec{margin-top:64px}
+.bc-sec h2{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(26px,4vw,38px);line-height:1.1;margin-bottom:10px}
+.bc-sec h2 em{font-style:italic;font-weight:400}
+.bc-sub{font-family:'Space Mono',monospace;font-size:13.5px;line-height:1.7;opacity:.92;margin-bottom:22px;max-width:600px}
+.bc-weather{border-top:8px solid var(--c,#fff);background:var(--white);color:var(--ink-1);border-radius:3px;padding:24px 26px;box-shadow:0 10px 26px rgba(0,0,0,.4);font-family:'Space Mono',monospace}
+.bc-eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px}
+.bc-big{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,26px);line-height:1.4;margin-bottom:12px}
+.bc-line{font-size:13.5px;line-height:1.7;margin-bottom:10px}.bc-soft{color:var(--ink-2)}
+.bc-note{font-size:11.5px;color:var(--ink-2);margin-top:12px}
+.bc-list{margin:0 0 6px 20px;font-size:13.5px;line-height:1.8}
+.feel-picker{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.feel-btn{font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;padding:11px 16px;background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.7);border-radius:999px;cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s}
+.feel-btn:hover{transform:scale(1.07) rotate(-1deg);background:rgba(255,255,255,.12)}
+.feel-btn.on{background:var(--white);color:#111;border-color:var(--white)}
+.bc-out,.bc-card{background:var(--white);color:var(--ink-1);border-radius:3px;padding:22px 24px;box-shadow:0 10px 26px rgba(0,0,0,.4);border-left:8px solid var(--c,#fff);font-family:'Space Mono',monospace}
+.bc-card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bc-card-head b{display:block;font-size:15px}.bc-card-head span{font-size:11.5px;color:var(--ink-2)}
+.bc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.bc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.bc-tab{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:11px 18px;border-radius:999px;border:2px solid rgba(255,255,255,.7);background:transparent;color:var(--white);cursor:pointer}
+.bc-tab.on{background:var(--white);color:#111}
+.bc-form{margin-bottom:24px;transform:none}
+.bc-form-note{font-size:12px;color:var(--ink-2);margin:-4px 0 14px;font-family:'Space Mono',monospace}
+.bc-saved button{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;padding:10px 16px;border:2px solid #111;background:transparent;border-radius:999px;cursor:pointer;color:var(--ink-1);margin-bottom:14px}
+.bc-saved button:hover{background:#111;color:#fff}
+@media(max-width:700px){.bc-wrap{padding:20px 20px 60px}}
+.bc-first{margin-top:34px}
+.bc-step{display:flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.bc-step span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#FDE047;color:#111;letter-spacing:0;font-size:13px}
+.bc-skip{color:var(--white);font-weight:700}
+.bc-who{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:12px}
+.bc-who-label{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.bc-who b{font-family:'Playfair Display',serif;font-size:26px;font-weight:600}
+.bc-who-meta{font-size:12px;color:var(--ink-2)}
+.bc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.bc-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px 4px 4px;border-radius:999px;border:2px solid var(--c,#111);background:#fff}
+.bc-change{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;padding:9px 16px;border:2px solid #111;background:transparent;border-radius:999px;cursor:pointer;color:var(--ink-1)}
+.bc-change:hover{background:#111;color:#fff}
+.bc-header{background:var(--white);color:var(--ink-1);border-radius:3px;padding:20px 24px;margin-bottom:18px;box-shadow:0 10px 26px rgba(0,0,0,.4);border-top:8px solid #111;font-family:'Space Mono',monospace}
+.bc-intro{max-width:680px;margin:0 auto;padding:130px 32px 10px;text-align:center}
+.bc-intro .eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-bottom:16px}
+.bc-intro h1{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.05;margin-bottom:18px}
+.bc-intro h1 em{font-style:italic;font-weight:400}
+.bc-intro p.sub{font-family:'Space Mono',monospace;font-size:14px;line-height:1.75;opacity:.92;max-width:540px;margin:0 auto}
+
+.ck-layout{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
+.ck-figure{position:sticky;top:90px;text-align:center}
+#ckSvg{width:100%;max-width:190px;height:auto;max-height:70vh}
+#ckSvg .zone{transition:fill .35s ease,filter .2s;cursor:pointer}
+#ckSvg .zone{stroke:#000;stroke-width:2;stroke-dasharray:2 4;stroke-linecap:round}
+#ckSvg .zone:hover{filter:brightness(.9)}
+#ckSvg .zone:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.ck-maplink{display:block;margin-top:10px;font-family:'Space Mono',monospace;font-size:11.5px;font-weight:700;color:var(--white);line-height:1.5}
+.ck-group{font-family:'Space Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px;opacity:.85}
+.ck-sub-h{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(24px,3.4vw,32px);margin:46px 0 10px}
+.ck-sub-h em{font-style:italic;font-weight:400}
+.ck-more{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:var(--ink-1)}
+.plan-steps{list-style:none;margin:0 0 16px;padding:0;counter-reset:s}
+.plan-steps li{counter-increment:s;position:relative;padding:12px 14px 12px 52px;border:2px solid #111;border-radius:4px;margin-bottom:8px;font-size:14px;line-height:1.6;background:#fff}
+.plan-steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--c,#111);color:#111;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #111}
+.plan-when{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px}
+.plan-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.plan-avoid,.plan-ask{padding:12px 14px;border-radius:4px;font-size:13.5px;line-height:1.6}
+.plan-avoid{background:#FFF1F2;border-left:5px solid #E11D48}.plan-ask{background:#F0F9FF;border-left:5px solid #0369A1}
+.plan-avoid ul{margin:0;padding-left:18px}.plan-ask p{margin:0}
+.plan-tag{display:block;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+.plan-avoid .plan-tag{color:#BE123C}.plan-ask .plan-tag{color:#075985}
+.plan-why{margin-top:10px}
+.plan-why summary{cursor:pointer;font-weight:700;font-size:13px}
+@media(max-width:600px){.plan-cols{grid-template-columns:1fr}}
+.bc-lesson{background:#FFF7CC;border-left:5px solid #111;padding:10px 14px;border-radius:2px}
+@media(max-width:760px){.ck-layout{grid-template-columns:1fr}.ck-figure{position:static;order:-1}#ckSvg{max-width:130px}}
+</style>
+</head>
+<body class="page-offset">
+<div id="site-nav"></div>
+<script src="chrome.js" defer></script>
+
+<section class="bc-intro">
+  <p class="eyebrow">Self · Body Check-In</p>
+  <h1>What is your body <em>telling you?</em></h1>
+  <p class="sub">Notice a feeling, find the planet it echoes, and get a question to sit with and a few gentle things to try. Reflection only, never medical advice. <a class="bc-skip" href="body-map.html">New here? See what each planet rules on the Body Map.</a></p>
+</section>
+
+<div class="bc-wrap">
+  <section class="bc-sec bc-first" aria-label="Step 1: whose chart">
+    <p class="bc-step"><span>1</span> Whose body are we checking in on?</p>
+    <h2>Start with <em>a chart</em></h2>
+    <p class="bc-sub">Adding a chart makes every answer personal. <a href="#feelStep" class="bc-skip">No chart? Skip ahead and just use today's sky.</a></p>
+    <form class="form-card bc-form" id="bcForm">
+      <div class="bc-saved" id="bcSaved" hidden><button type="button" id="bcSavedBtn">Use the chart I already calculated on this device</button></div>
+      <div class="field"><label for="bcName">Whose chart is this? (optional)</label><input type="text" id="bcName" placeholder="Me, Mom, Sam…" autocomplete="off" maxlength="40"></div>
+      <div class="field"><label for="bcDate">Birth date</label><input type="date" id="bcDate" required></div>
+      <div class="field"><label for="bcTime">Birth time (optional)</label><input type="time" id="bcTime"></div>
+      <p class="bc-form-note">No time? Leave it blank. Your Moon is usually still right.</p>
+      <div class="field">
+        <label for="bcPlace">Birth place</label>
+        <div class="place-wrap" id="bcPlaceWrap"><div class="place-row"><input type="text" id="bcPlace" placeholder="Start typing a city…" autocomplete="off"><button type="button" class="btn-find" id="bcFind">Find</button></div><div class="place-results" id="bcPlaceResults"></div></div>
+        <p class="place-status" id="bcPlaceStatus"></p>
+      </div>
+      <button type="submit" class="btn-calc" id="bcCalcBtn" disabled>Show my body map</button>
+      <p class="form-error" id="bcError" hidden role="alert"></p>
+    </form>
+    <div class="bc-header" id="chartHeader" hidden></div>
+  </section>
+
+  <section class="bc-sec" id="feelStep" aria-label="Step 2: what you're feeling">
+    <p class="bc-step"><span>2</span> What is your body doing?</p>
+    <h2>I'm <em>feeling</em>…</h2>
+    <p class="bc-sub">Pick the closest one, or tap a body part. You'll see where it shows up, what it might echo in the sky and in the chart above, a question to sit with, and gentle things to try.</p>
+    <div class="ck-layout">
+      <div class="ck-figure"><svg id="ckSvg" viewBox="0 0 200 430" fill="none" role="group" aria-label="Body figure. Select a body part to see what it might be telling you.">
+        <defs>
+          <!-- one original half-body outline, mirrored for the other side -->
+          <path id="bodyFill" d="M100 52 L92 52 L91 68 C78 71 60 73 53 83 C47 93 45 122 42 150 C40 176 37 200 35 224 C34 236 38 245 43 241 C47 233 49 214 53 196 C56 178 59 156 62 134 C64 152 72 168 77 182 C72 198 65 212 66 232 C67 262 72 300 76 322 C80 345 80 370 80 396 C76 404 70 414 72 422 L92 422 C93 414 91 404 90 396 C91 370 92 345 94 322 C97 300 99 268 100 238 Z"/>
+          <path id="bodyLine" d="M92 52 L91 68 C78 71 60 73 53 83 C47 93 45 122 42 150 C40 176 37 200 35 224 C34 236 38 245 43 241 C47 233 49 214 53 196 C56 178 59 156 62 134 C64 152 72 168 77 182 C72 198 65 212 66 232 C67 262 72 300 76 322 C80 345 80 370 80 396 C76 404 70 414 72 422 L92 422 C93 414 91 404 90 396 C91 370 92 345 94 322 C97 300 99 268 100 238"/>
+        </defs>
+        <use href="#bodyFill" fill="#fff"/>
+        <use href="#bodyFill" fill="#fff" transform="translate(200 0) scale(-1 1)"/>
+        <g stroke="none">
+          <!-- head — Mars -->
+          <ellipse class="zone" data-planet="mars" cx="100" cy="32" rx="17" ry="22"/>
+          <!-- throat — Venus -->
+          <rect class="zone" data-planet="venus" x="92" y="54" width="16" height="14" rx="5"/>
+          <!-- arms + hands — Mercury (left, then mirrored right) -->
+          <path class="zone" data-planet="mercury" d="M53 84 C47 94 45 122 42 150 C40 176 37 200 35 224 L45 226 C49 214 51 196 54 178 C57 160 59 140 61 126 C60 105 58 92 53 84Z"/>
+          <ellipse class="zone" data-planet="mercury" cx="40" cy="235" rx="6" ry="9"/>
+          <path class="zone" data-planet="mercury" transform="translate(200 0) scale(-1 1)" d="M53 84 C47 94 45 122 42 150 C40 176 37 200 35 224 L45 226 C49 214 51 196 54 178 C57 160 59 140 61 126 C60 105 58 92 53 84Z"/>
+          <ellipse class="zone" data-planet="mercury" cx="160" cy="235" rx="6" ry="9"/>
+          <!-- chest / heart + spine — Sun -->
+          <rect class="zone" data-planet="sun" x="66" y="76" width="68" height="52" rx="16"/>
+          <!-- stomach — Moon -->
+          <rect class="zone" data-planet="moon" x="78" y="130" width="44" height="42" rx="13"/>
+          <!-- hips + thighs — Jupiter -->
+          <rect class="zone" data-planet="jupiter" x="70" y="190" width="60" height="36" rx="14"/>
+          <path class="zone" data-planet="jupiter" d="M67 228 C68 262 72 300 76 316 L94 316 C97 300 99 268 100 238Z"/>
+          <path class="zone" data-planet="jupiter" transform="translate(200 0) scale(-1 1)" d="M67 228 C68 262 72 300 76 316 L94 316 C97 300 99 268 100 238Z"/>
+          <!-- reproductive system — Pluto -->
+          <ellipse class="zone" data-planet="pluto" cx="100" cy="212" rx="11" ry="9"/>
+          <!-- knees — Saturn -->
+          <circle class="zone" data-planet="saturn" cx="85" cy="326" r="9"/>
+          <circle class="zone" data-planet="saturn" cx="115" cy="326" r="9"/>
+          <!-- ankles — Uranus -->
+          <rect class="zone" data-planet="uranus" x="80" y="372" width="10" height="26" rx="4"/>
+          <rect class="zone" data-planet="uranus" x="110" y="372" width="10" height="26" rx="4"/>
+          <!-- feet — Neptune -->
+          <path class="zone" data-planet="neptune" d="M80 400 C76 406 70 414 72 422 L92 422 C93 414 91 406 90 400Z"/>
+          <path class="zone" data-planet="neptune" transform="translate(200 0) scale(-1 1)" d="M80 400 C76 406 70 414 72 422 L92 422 C93 414 91 406 90 400Z"/>
+        </g>
+        <!-- outline on top: thin croquis-style line -->
+        <g stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="100" cy="32" rx="17" ry="22"/>
+          <use href="#bodyLine"/>
+          <use href="#bodyLine" transform="translate(200 0) scale(-1 1)"/>
+        </g>
+      </svg><a class="ck-maplink" href="body-map.html">What does each planet rule? See the Body Map →</a></div>
+      <div class="ck-main">
+        <p class="ck-group">Feelings</p>
+        <div class="feel-picker" id="feelPicker"></div>
+        <p class="ck-group">Pains and flare-ups</p>
+        <div class="feel-picker" id="painPicker"></div>
+        <div class="bc-out" id="feelOut" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bc-sec" id="deeper" aria-label="Go deeper" hidden>
+    <p class="bc-step"><span>3</span> Go deeper</p>
+    <h2>What the sky is <em>saying to your body</em></h2>
+    <p class="bc-sub">Today's planets, compared with the planets in this chart. Where they line up, that body area may be more sensitive right now.</p>
+    <div id="skyNow" class="bc-grid"></div>
+    <h2 class="ck-sub-h">Your whole chart, <em>on the body</em></h2>
+    <p class="bc-sub">Switch lenses to see how each placement shapes how you relax, move, and experience desire.</p>
+    <div class="bc-tabs" id="bcTabs" role="tablist" aria-label="Choose a lens"></div>
+    <div id="personalOut" hidden aria-live="polite"></div>
+  </section>
+</div>
+
+<div id="site-footer"></div>
+
+<script src="colors.js"></script>
+<script src="content.js"></script>
+<script src="vendor/circular-natal-horoscope.bundle.js"></script>
+<script src="bodycare.js"></script>
+</body>
+</html>

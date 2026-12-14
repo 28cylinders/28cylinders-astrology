@@ -9,32 +9,35 @@ document.getElementById('mcicMount').innerHTML = `
   <div class="sign-picker" id="signPicker" role="radiogroup" aria-label="MC sign"></div>
 
   <div id="balance" class="scale-card" style="margin-top:26px">
-    <svg id="scale" viewBox="0 0 400 270" role="img" aria-label="A balance scale. The left pan holds your IC sign, the right pan holds your MC sign. It tips as you move the slider.">
+    <svg id="scale" viewBox="0 0 400 300" role="img" aria-label="A balance scale. The left pan holds your IC sign, the right pan holds your MC sign. It tips as you move the slider.">
+      <path d="M330 28C332 44 336 48 352 50C336 52 332 56 330 72C328 56 324 52 308 50C324 48 328 44 330 28Z" fill="#FDE047"/>
+      <path d="M62 40C63 49 65 51 74 52C65 53 63 55 62 64C61 55 59 53 50 52C59 51 61 49 62 40Z" fill="#fff"/>
       <!-- base -->
-      <path d="M200 112 L160 248 L240 248 Z" fill="#fff" fill-opacity=".9"/>
-      <rect x="140" y="248" width="120" height="10" rx="3" fill="#fff"/>
+      <path d="M200 112 L164 250 H236 Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="146" y="250" width="108" height="12" rx="6" fill="#fff"/>
       <!-- beam -->
       <g id="beam">
-        <rect x="68" y="105" width="264" height="10" rx="5" fill="#fff"/>
-        <circle cx="70" cy="110" r="7" style="fill:var(--ic-c,#8B5CF6)"/><circle cx="330" cy="110" r="7" style="fill:var(--mc-c,#FBBF24)"/>
+        <rect x="64" y="104" width="272" height="12" rx="6" fill="#000" stroke="#fff" stroke-width="3"/>
       </g>
-      <circle cx="200" cy="110" r="10" fill="#111" stroke="#fff" stroke-width="3"/>
+      <circle cx="200" cy="110" r="11" fill="#fff" stroke="#000" stroke-width="3"/>
       <!-- IC pan (left) -->
       <g id="panIC" style="transform-origin:0 0">
         <g transform="translate(70 110)">
-          <path d="M0 0 L-52 98 M0 0 L52 98" stroke="#fff" stroke-width="1.6" fill="none"/>
-          <path d="M-62 98 L62 98 Q56 134 0 134 Q-56 134 -62 98Z" style="fill:var(--ic-c,#8B5CF6)"/>
-          <text x="0" y="60" text-anchor="middle" class="scale-text" font-size="13" fill="#fff">IC · FOUNDATION</text>
-          <text id="panICName" x="0" y="122" text-anchor="middle" class="scale-text" font-size="14" style="fill:var(--ic-t,#fff)">?</text>
+          <path d="M0 0 L-50 96 M0 0 L50 96" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <circle r="6" fill="#fff"/>
+          <path d="M-62 96 H62 Q57 136 0 136 Q-57 136 -62 96Z" stroke="#fff" stroke-width="3" stroke-linejoin="round" style="fill:var(--ic-c,#8B5CF6)"/>
+          <text id="panICName" x="0" y="121" text-anchor="middle" class="scale-text" font-size="14" style="fill:var(--ic-t,#fff)">?</text>
+          <text x="0" y="164" text-anchor="middle" class="scale-text" font-size="12" letter-spacing="1.5" fill="#fff">IC · FOUNDATION</text>
         </g>
       </g>
       <!-- MC pan (right) -->
       <g id="panMC" style="transform-origin:0 0">
         <g transform="translate(330 110)">
-          <path d="M0 0 L-52 98 M0 0 L52 98" stroke="#fff" stroke-width="1.6" fill="none"/>
-          <path d="M-62 98 L62 98 Q56 134 0 134 Q-56 134 -62 98Z" style="fill:var(--mc-c,#FBBF24)"/>
-          <text x="0" y="60" text-anchor="middle" class="scale-text" font-size="13" fill="#fff">MC · ROOF</text>
-          <text id="panMCName" x="0" y="122" text-anchor="middle" class="scale-text" font-size="14" style="fill:var(--mc-t,#111)">?</text>
+          <path d="M0 0 L-50 96 M0 0 L50 96" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <circle r="6" fill="#fff"/>
+          <path d="M-62 96 H62 Q57 136 0 136 Q-57 136 -62 96Z" stroke="#fff" stroke-width="3" stroke-linejoin="round" style="fill:var(--mc-c,#FBBF24)"/>
+          <text id="panMCName" x="0" y="121" text-anchor="middle" class="scale-text" font-size="14" style="fill:var(--mc-t,#111)">?</text>
+          <text x="0" y="164" text-anchor="middle" class="scale-text" font-size="12" letter-spacing="1.5" fill="#fff">MC · ROOF</text>
         </g>
       </g>
     </svg>

@@ -69,7 +69,7 @@ const HOUSE_COLOR_KEYS = [
 const CATEGORY_COLORS = {
   'Venus': 'pink', 'Moon': 'lavender', 'Mercury': 'sky', 'Rising': 'fuchsia',
   'Houses': 'purple', 'Transits': 'orange', 'Compatibility': 'teal', 'Birth Chart': 'yellow',
-  'Nodes': 'violet', 'Career': 'amber', 'Self': 'coral', 'Humor': 'yellow',
+  'Nodes': 'violet', 'Career': 'amber', 'Self': 'coral', 'Humor': 'yellow', 'Timing': 'lime',
 };
 
 // the humor calculator's 8 comedy-style buckets (see humor.js) — colors

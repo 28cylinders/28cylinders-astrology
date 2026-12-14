@@ -29,7 +29,7 @@ stepsContainer.innerHTML = ZONE_ORDER.map(key => {
   const info = ASTRO_CONTENT.PLANET_INFO[key];
   const label = key.charAt(0).toUpperCase() + key.slice(1);
   return `
-    <div class="bodymap-step" data-planet="${key}">
+    <div class="bodymap-step" id="planet-${key}" data-planet="${key}">
       <div class="bodymap-step-inner">
         <div class="bodymap-step-label">${ASTRO_CONTENT.symbolBadge(key)}${label}</div>
         <h2 class="bodymap-step-part">${info.bodyPart}</h2>
@@ -41,7 +41,7 @@ stepsContainer.innerHTML = ZONE_ORDER.map(key => {
 }).join('');
 
 const zones = document.querySelectorAll('#bodySvg .zone');
-const NEUTRAL = '#3a3a3a';
+const NEUTRAL = '#fff';
 
 function setActive(key){
   const sw = ASTRO_COLORS.swatch(ASTRO_COLORS.PLANET_COLORS[key]);

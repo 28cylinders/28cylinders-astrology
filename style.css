@@ -35,10 +35,10 @@ nav{
   background:rgba(0,0,0,0);border-bottom:1px solid transparent;
   transition:background .3s,border-color .3s;
 }
-nav.solid{background:rgba(0,0,0,.96);backdrop-filter:blur(16px);border-bottom-color:rgba(255,255,255,.08)}
+nav.solid{background:rgba(0,0,0,.96);backdrop-filter:blur(16px);border-bottom-color:transparent}
 .nav-logo{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:var(--white);text-decoration:none;letter-spacing:.01em}
 .nav-links{display:flex;gap:26px;list-style:none;align-items:center}
-.nav-links a{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--white);text-decoration:none;opacity:.55;transition:opacity .2s}
+.nav-links a{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--white);text-decoration:none;opacity:.75;transition:opacity .2s}
 .nav-links a:hover{opacity:1}
 .nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
 .nav-hamburger span{display:block;width:22px;height:2px;background:var(--white);border-radius:2px}
@@ -48,7 +48,7 @@ nav.solid{background:rgba(0,0,0,.96);backdrop-filter:blur(16px);border-bottom-co
 .page-offset{padding-top:var(--nav-h)}
 
 /* ── HERO / COLLAGE ── */
-.hero{position:relative;min-height:92vh;background:var(--black);overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08)}
+.hero{position:relative;min-height:92vh;background:var(--black);overflow:hidden}
 .hero-title-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;pointer-events:none;text-align:center}
 .hero-title{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(46px,8vw,108px);line-height:.95;color:var(--white)}
 .hero-title em{font-style:italic;font-weight:400}
@@ -211,12 +211,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 }
 
 /* ── FOOTER ── */
-footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);padding:36px 40px}
+footer{background:var(--black);padding:36px 40px}
 .footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
 .footer-inner a{color:var(--white);opacity:.55;text-decoration:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;transition:opacity .2s}
 .footer-inner a:hover{opacity:.9}
 /* required credit for the free location-search service the calculator uses */
-.footer-attribution{max-width:1100px;margin:14px auto 0;font-family:'Space Mono',monospace;font-size:10px;opacity:.35}
+.footer-attribution{max-width:1100px;margin:14px auto 0;font-family:'Space Mono',monospace;font-size:10px;opacity:.75}
 .footer-attribution a{color:var(--white);opacity:1;text-decoration:underline}
 
 /* ── RESPONSIVE ── */
@@ -232,3 +232,8 @@ footer{background:var(--black);border-top:1px solid rgba(255,255,255,.06);paddin
   .archive-grid{grid-template-columns:1fr}
   .filters{padding-top:36px}
 }
+
+/* accessibility: skip link appears on keyboard focus */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#fff;color:#000;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;padding:12px 18px;border-radius:0 0 6px 6px;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:0}
+#main:focus{outline:none}
